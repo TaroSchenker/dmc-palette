@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmc-palette"
+version = "1.0.0"
+description = "Zero-dependency CIELAB D65 / CIEDE2000 community DMC floss color matcher, cross-stitch fabric geometry calculator, and skein estimator."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt"]
+authors = [
+  { name = "Taro Schenker", email = "contact@stitchpaper.com" }
+]
+keywords = ["cross-stitch", "dmc", "cielab", "ciede2000", "color-matching", "embroidery", "aida", "fabric-calculator"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Artistic Software",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://stitchpaper.com/"
+Documentation = "https://stitchpaper.com/dmc-color-chart/"
+"Fabric Calculator" = "https://stitchpaper.com/cross-stitch-fabric-calculator/"
+Repository = "https://github.com/TaroSchenker/dmc-palette"
+
+[project.scripts]
+dmc-palette = "dmc_palette.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dmc_palette = ["data/dmc.json", "data/dmc-MIT.txt"]
